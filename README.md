@@ -62,4 +62,4 @@ python -X utf8 scripts/booklists.py preview examples/issue-001.json --list open 
 
 ## 许可
 
-本项目采用 [MIT 许可证](LICENSE)。内置研究引擎来自 [last30days v4.6.0](https://github.com/mvanhorn/last30days-skill/tree/64b1f006f800640022ce07f51de5ce56aad34b76)，保留[上游许可](research/LICENSE)和[所含组件许可](research/scripts/lib/vendor/bird-search/LICENSE)。版本和集成改动见[来源说明](research/ORIGIN.md)。
+本项目采用 [MIT 许可证](LICENSE)。内置研究引擎来自 [last30days v4.9.0](https://github.com/mvanhorn/last30days-skill/tree/9549d211bc68559e42d29463c6febee29d57a193)，保留[上游许可](research/LICENSE)和[所含组件许可](research/scripts/lib/vendor/bird-search/LICENSE)。版本和集成改动见[来源说明](research/ORIGIN.md)。

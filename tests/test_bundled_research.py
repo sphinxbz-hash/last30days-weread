@@ -12,6 +12,15 @@ RESEARCH = ROOT / "research"
 
 
 class BundledResearchTests(unittest.TestCase):
+    @unittest.skipIf(sys.version_info < (3, 12), "Live research requires Python 3.12+")
+    def test_engine_release_asset_uses_bundled_version(self):
+        cmd = [sys.executable, "-B", "-c",
+               "from lib import render, rust_accel; "
+               "print(render._skill_version(), rust_accel.expected_skill_version())"]
+        versions = subprocess.check_output(cmd, cwd=RESEARCH / "scripts", text=True).split()
+        self.assertRegex(versions[0], r"^\d+\.\d+\.\d+$")
+        self.assertEqual(versions[0], versions[1])
+
     def test_single_skill_entry_and_internal_guides(self):
         self.assertTrue((ROOT / "SKILL.md").is_file())
         self.assertEqual(list(RESEARCH.rglob("SKILL.md")), [])
