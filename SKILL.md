@@ -1,7 +1,7 @@
 ---
 name: last30days-weread
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 description: 从近 30 天的公开讨论和指定笔记生成开放或个性化书单，附微信读书与 Z-Library 入口。内置 last30days 跨平台研究，也可独立研究指定主题、比较或查趋势。
 ---
 
