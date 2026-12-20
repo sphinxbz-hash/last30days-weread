@@ -20,12 +20,14 @@ class BundledResearchTests(unittest.TestCase):
         versions = subprocess.check_output(cmd, cwd=RESEARCH / "scripts", text=True).split()
         self.assertRegex(versions[0], r"^\d+\.\d+\.\d+$")
         self.assertEqual(versions[0], versions[1])
+        self.assertIn(f"last30days-skill v{versions[0]}]", (RESEARCH / "ORIGIN.md").read_text(encoding="utf-8"))
 
     def test_single_skill_entry_and_internal_guides(self):
         self.assertTrue((ROOT / "SKILL.md").is_file())
         self.assertEqual(list(RESEARCH.rglob("SKILL.md")), [])
         self.assertTrue((RESEARCH / "GUIDE.md").is_file())
         self.assertTrue((RESEARCH / "LICENSE").is_file())
+        self.assertTrue((RESEARCH / "scripts" / "run-python.sh").is_file())
         for mode in ("research-runbook", "discovery", "comparison", "library-queue"):
             self.assertTrue((RESEARCH / "references" / (mode + ".md")).is_file())
 

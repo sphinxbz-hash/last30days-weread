@@ -34,6 +34,24 @@ def normalized(value):
     return "".join(unicodedata.normalize("NFKC", str(value)).casefold().split())
 
 
+def weread_version(text):
+    """Read the two manifest layouts shipped by Tencent, ignoring the Markdown body."""
+    header = re.match(r"\A---[ \t]*\n(.*?)^---[ \t]*$", text, re.M | re.S)
+    require(header, "无法读取已安装微信读书技能的版本")
+    in_metadata = False
+    for line in header[1].splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            in_metadata = line.rstrip() == "metadata:"
+        elif not in_metadata:
+            continue
+        match = re.fullmatch(r"""version:\s*(["']?)(\d+\.\d+\.\d+)\1(?:\s+#.*)?""", line.strip())
+        if match:
+            return match[2]
+    raise ValueError("无法读取已安装微信读书技能的版本")
+
+
 def api(method, **params):
     key = os.environ.get("WEREAD_API_KEY")
     require(key, "未找到 WEREAD_API_KEY")
@@ -46,9 +64,8 @@ def api(method, **params):
     manifest = next((root / "SKILL.md" for root in roots if (root / "SKILL.md").is_file()), None)
     require(manifest, "请安装 weread-skills，或用 WEREAD_SKILL_DIR 指定其目录")
     text = manifest.read_text(encoding="utf-8-sig")
-    version = re.search(r"(?m)^version:\s*['\"]?([\d.]+)", text)
-    require(version, "无法读取已安装微信读书技能的版本")
-    body = json.dumps({"api_name": method, "skill_version": version[1], **params}).encode()
+    version = weread_version(text)
+    body = json.dumps({"api_name": method, "skill_version": version, **params}).encode()
     req = Request(GATEWAY, data=body, headers={"Content-Type": "application/json",
                                               "Authorization": "Bearer " + key})
     with urlopen(req, timeout=25) as response:
