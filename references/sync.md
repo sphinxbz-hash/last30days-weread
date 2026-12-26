@@ -4,7 +4,9 @@
 
 ## 准备所选书目
 
-已核对腾讯官方 [weread-skills 1.0.7](https://github.com/Tencent/WeChatReading/tree/b9f7d1a34434abf8e0e8bca344c7e3ebe65808c4/skills)。查询时从已安装的技能声明读取版本，兼容 1.0.6 的 `version` 和 1.0.7 的 `metadata.version`。入架核对只看 `/shelf/sync` 返回的电子书 `books`，按 `bookId` 匹配。新版的文件导入会上传文档，本流程不调用该功能，不上传书单或笔记。
+已核对腾讯官方 [weread-skills 1.0.7](https://github.com/Tencent/WeChatReading/tree/0db7d475d3fa959fa630d47b7df3fbc0c92ee3c9/skills)。查询时从已安装的技能声明读取版本，兼容 1.0.6 的 `version` 和 1.0.7 的 `metadata.version`。入架核对只看 `/shelf/sync` 返回的电子书 `books`，按 `bookId` 匹配。新版的文件导入会上传文档，本流程不调用该功能，不上传书单或笔记。
+
+指定书名核对电子书时，网关查询显式传入 `scope=10`，省略 `count`，默认每页 15 条，下游最多返回 50 条。电子书结果分组可能标为 `scope=17`，按分组内的书目信息核对版本。
 
 - 选择建单时，优先确认当前可操作的客户端是否有“我创建的书单”的编辑入口。已确认不支持时直接保留推荐，不提示为网页扫码。此前实测的网页版与电脑微信小程序可查看书架，没有找到个人书单编辑入口。
 - 保存才用 `weread-skills`。需要时安装 `npx skills add Tencent/WeChatReading --skill weread-skills -a codex -g`，从[官方页面](https://weread.qq.com/r/weread-skills)领取并在本地配置 `WEREAD_API_KEY`。先读上游 `search.md`、`book.md`，入架时加读 `shelf.md`。缺 `bookId` 的已选条目用书名和作者查官方电子书，出现译本歧义时核对后再继续。传给微信读书的检索上下文只保留找书所需的信息。

@@ -113,6 +113,8 @@ To revisit setup, ask the skill to set up a source; deleting the global `.env` a
 
 ## MCP host controls
 
+If hosted research returns `needs_clarification`, ask the user to choose an option. Repeat the same topic with the selected option's `clarify_angle`, or set `clarify_broadly=true` to search the original topic broadly. These inputs are mutually exclusive. If the chosen label has no angle, use it to refine the topic and start a new search.
+
 MCP research defaults to `save=false`. The tool returns the report to your client and skips the local report export, last-run and report caches, corpus text cache, and SQLite findings. Set `save=true` to enable the engine's configured persistence. Engine installation and source diagnostics can still use local caches.
 
 These variables configure the local Go MCP server and are read from its process environment, not from the engine's `.env` files:
@@ -942,6 +944,8 @@ MCP returns the completed report with `status: "degraded"` and a visible coverag
 ## Native Rust compute core
 
 `last30days-core` is the built-in default native binary for CPU-bound local work (parallel library Markdown scanning and redaction, near-duplicate filtering, candidate clustering, and signal annotation). End users never need Rust installed: `setup` and the first live local run download the matching prebuilt binary from GitHub Releases, verify its SHA-256 checksum against `last30days-core-SHA256SUMS.txt` and its protocol handshake, and install it to `~/.local/share/last30days/bin/last30days-core` (upgrading automatically when the skill version bumps). If a platform has no prebuilt binary or downloads are blocked offline, the engine falls back automatically to pure Python. Run `doctor` to see whether Rust core or Python fallback is active.
+
+The binary is not an installer, so there is no reason to download it from the release page or open it by hand. Opened directly (for example, by double-clicking `last30days-core-windows-amd64.exe`), it opens a console window, explains what it is, and changes nothing on the computer. Versions up to 5.1.0 show an empty window instead, which is safe to close.
 
 These variables are read from the process environment (not from `.env` files):
 

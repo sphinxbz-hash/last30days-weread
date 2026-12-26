@@ -38,3 +38,12 @@ class WeReadManifestTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "版本"):
                     booklists.api("/shelf/sync")
                 send.assert_not_called()
+
+    def test_search_uses_gateway_default_count_and_keeps_ebook_groups(self):
+        book = {"bookId": "123", "title": "Example"}
+        group = {"scope": 17, "books": [{"bookInfo": book}]}
+        with patch.object(booklists, "api", return_value={"results": [group]}) as send:
+            rows = booklists.search("Example", "Find the ebook")
+        send.assert_called_once_with("/store/search", scope=10, keyword="Example",
+                                     context="Find the ebook")
+        self.assertEqual([row["bookId"] for row in rows], ["123"])
